@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Expense Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>💰</span>
+            <div>
+                <h2>Expense</h2>
+                <p>Tracker</p>
+            </div>
+        </div>
+
+        <nav>
+
+            <a
+                href="#dashboard"
+                class="nav-link active"
+            >
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a
+                href="#transactions"
+                class="nav-link"
+            >
+                <span>💳</span>
+                Transactions
+            </a>
+
+            <a
+                href="#analytics"
+                class="nav-link"
+            >
+                <span>📈</span>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p>Personal Finance</p>
+
+            <small>
+                Manage your money smartly.
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Track your monthly finances
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <label for="monthPicker">
+                    Month
+                </label>
+
+                <input
+                    type="month"
+                    id="monthPicker"
+                >
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard">
+
+            <!-- BUDGET FORM -->
+
+            <div class="budget-panel">
+
+                <div>
+
+                    <h3>Monthly Budget</h3>
+
+                    <p>
+                        Set your spending limit for this month.
+                    </p>
+
+                </div>
+
+                <div class="budget-input">
+
+                    <span>₹</span>
+
+                    <input
+                        type="number"
+                        id="budgetInput"
+                        placeholder="20000"
+                        min="0"
+                        step="0.01"
+                    >
+
+                    <button
+                        id="setBudgetBtn"
+                        class="primary-btn"
+                    >
+                        Set Budget
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <div class="card budget-card">
+
+                    <div class="card-icon">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <p>Monthly Budget</p>
+
+                        <h2 id="budgetAmount">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card expense-card">
+
+                    <div class="card-icon">
+                        💸
+                    </div>
+
+                    <div>
+
+                        <p>Total Spent</p>
+
+                        <h2 id="expenseAmount">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card balance-card">
+
+                    <div class="card-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <p>Remaining Balance</p>
+
+                        <h2 id="remainingAmount">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card income-card">
+
+                    <div class="card-icon">
+                        📥
+                    </div>
+
+                    <div>
+
+                        <p>Total Income</p>
+
+                        <h2 id="incomeAmount">
+                            ₹0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-panel">
+
+                <div class="progress-header">
+
+                    <div>
+
+                        <h3>Monthly Spending</h3>
+
+                        <p id="progressText">
+                            ₹0 spent of ₹0
+                        </p>
+
+                    </div>
+
+                    <strong id="percentageText">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+                <p
+                    id="budgetWarning"
+                    class="budget-warning"
+                ></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD TRANSACTION -->
+
+        <section class="section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Add Transaction
+                    </h2>
+
+                    <p>
+                        Record your income or expenses.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Type
+                        </label>
+
+                        <select id="transactionType">
+
+                            <option value="Expense">
+                                Expense
+                            </option>
+
+                            <option value="Income">
+                                Income
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Amount
+                        </label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="500"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select id="category">
+
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Bills</option>
+                            <option>Education</option>
+                            <option>Entertainment</option>
+                            <option>Health</option>
+                            <option>Rent</option>
+                            <option>Salary</option>
+                            <option>Freelance</option>
+                            <option>Investment</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="transactionDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group description">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Hostel dinner"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveBtn"
+                    >
+                        Add Transaction
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-btn hidden"
+                        id="cancelEditBtn"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- TRANSACTIONS -->
+
+        <section
+            id="transactions"
+            class="section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Transactions
+                    </h2>
+
+                    <p>
+                        Your transactions for the selected month.
+                    </p>
+
+                </div>
+
+                <div class="table-actions">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 Search..."
+                    >
+
+                    <select id="filterType">
+
+                        <option value="All">
+                            All
+                        </option>
+
+                        <option value="Expense">
+                            Expenses
+                        </option>
+
+                        <option value="Income">
+                            Income
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="secondary-btn"
+                        id="exportBtn"
+                    >
+                        Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transactionTable">
+
+                    </tbody>
+
+                </table>
+
+                <div
+                    id="emptyState"
+                    class="empty-state"
+                >
+
+                    <div>📭</div>
+
+                    <h3>
+                        No transactions found
+                    </h3>
+
+                    <p>
+                        Add your first transaction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+
+        <section
+            id="analytics"
+            class="section"
+        >
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        Category Analytics
+                    </h2>
+
+                    <p>
+                        See where your money is going.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="categoryAnalytics"
+                class="category-list"
+            >
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                Expense Tracker • Built with HTML, CSS,
+                JavaScript, Python & SQLite
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+>
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>
